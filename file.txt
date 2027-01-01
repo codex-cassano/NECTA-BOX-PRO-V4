@@ -1,0 +1,591 @@
+================================================================================
+   ███╗   ██╗███████╗ ██████╗████████╗ █████╗
+   ████╗  ██║██╔════╝██╔════╝╚══██╔══╝██╔══██╗
+   ██╔██╗ ██║█████╗  ██║        ██║   ███████║
+   ██║╚██╗██║██╔══╝  ██║        ██║   ██╔══██║
+   ██║ ╚████║███████╗╚██████╗   ██║   ██║  ██║
+   ╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═╝   ╚═╝  ╚═╝
+              B O X   P R O   V 4 . 0
+================================================================================
+
+  Official Logo : practice_covers\app_logo.png
+  Taskbar/Icon : practice_covers\app_icon.ico  (rebuilt automatically from the
+                 logo, so the SAME logo appears on the taskbar, desktop shortcut,
+                 splash screen, login screen, sidebar, notifications and video
+                 end screen)
+
+--------------------------------------------------------------------------------
+  USER GUIDE — NECTA BOX PRO V4.0
+  (Mwongozo kamili wa kutumia app — kila feature imeelezwa hapa chini)
+--------------------------------------------------------------------------------
+
+================================================================================
+1. WHAT IS NECTA BOX PRO?
+================================================================================
+
+NECTA BOX PRO V4.0 is a desktop learning app for Tanzanian secondary school
+students (NECTA). It lets students:
+
+  • Browse and open Exams / Past Papers, Notes and Videos uploaded by the admin
+  • Practise quiz questions (Practice Exams) for Form 1 - Form 4 and get marks
+  • Track results, favourites and notifications
+  • Personalise a profile with their own photo
+  • Switch between Dark and Light mode and change font size
+
+And it gives the administrator a complete control centre to manage students,
+materials, quiz questions, announcements, other admins and the app branding.
+
+================================================================================
+2. HOW TO START THE APP
+================================================================================
+
+  1) Make sure Python 3.14 (or newer) is installed with these packages:
+        pip install ttkbootstrap pymupdf pillow python-vlc plyer
+     Also install VLC media player (64-bit) on the computer — videos play
+     through VLC.
+
+  2) Open the folder:   NECTA_BOX_PRO_V4
+  3) Run:               python main.py
+     (or double-click main.py if Python is associated)
+
+  The app opens with a SPLASH SCREEN showing the logo with a smooth motion
+  animation, then goes DIRECTLY to the single login screen.
+
+  There is NO separate admin login page at startup. The admin page is hidden.
+  Admins log in through the same login box and then pass a verification step
+  (see section 3).
+
+================================================================================
+3. LOGIN (STUDENTS AND ADMINS USE THE SAME SCREEN)
+================================================================================
+
+  THREE WAYS THE LOGIN SCREEN BEHAVES:
+
+  A) STUDENT LOGIN  (no verification)
+     - Enter your Student ID (given to you by the admin) and your password.
+     - Students do NOT enter any verification code; they go straight to the
+       Dashboard.
+     - If your account was blocked by the admin you will not be able to log in.
+
+  B) ADMIN LOGIN  (password + verification code)
+     - Enter the admin username and password in the same login box.
+     - The app detects the admin account and opens the ADMIN VERIFICATION screen.
+     - Enter the verification code:      cassano_cracker
+     - If you enter the wrong code 3 times, the app returns to the login screen.
+     - If the admin password is wrong 3 times, admin login is temporarily
+       locked for 2 minutes.
+
+  C) DEFAULT SUPER ADMIN (first time / fresh installation)
+     - Username :  codex_cassano
+     - Password :  hussein_09
+     - Verification code :  cassano_cracker
+     - On a fresh installation this account is created automatically the first
+       time you log in with it.
+     - IMPORTANT: Change the default password after first login
+       (Admin Panel -> Password tab).
+
+  LOGOUT
+     - Every student page and the admin panel have a visible "LOGOUT" button in
+       the sidebar (students) or in the admin header (admins).
+     - After logout the app returns to the single login screen.
+
+================================================================================
+4. THE TOP BAR (ALL PAGES)
+================================================================================
+
+  • Left: page title.
+  • Right: the app logo area, a NOTIFICATION BELL (🔔) and the user menu with
+    the profile picture/avatar and logout.
+
+  NOTIFICATION BELL (top-right)
+     - A red badge shows how many unseen notifications (new materials or new
+       announcements) you have.
+     - Click the bell to open the quick notification panel.
+     - "OPEN PAGE ↗" in the panel opens the full Notifications page.
+
+================================================================================
+5. STUDENT PAGES (SIDEBAR)
+================================================================================
+
+  5.1 DASHBOARD
+      - Shows the animated 4-segment doughnut infographic wheel:
+            01 red-orange (top)   02 orange (right)
+            04 teal       (left)  03 green  (bottom)
+        with folded grey connectors and a white centre circle — it spins
+        smoothly and stops on the four segments.
+      - Greeting with your name, quick statistics and shortcuts.
+
+  5.2 PROFILE ("My Profile")
+      - Shows your name, Student ID, class, start date and profile picture.
+      - UPLOAD / CHANGE PROFILE PICTURE: choose a photo from your computer
+        (PNG, JPG...). It is cropped into a smooth circle and shown everywhere in the
+        app in place of your initials.
+      - If you have no photo, the app shows your initials in a coloured circle.
+
+  5.3 EXAMS / PAST PAPERS,  5.4 NOTES,  5.5 VIDEOS
+      - Every item uploaded by the admin is listed here.
+      - Use the search box to filter.
+      - Click an item to OPEN it:
+          * Exams / Past Papers and Notes open in the built-in PDF viewer.
+          * Videos open in the built-in video player (VLC engine).
+      - Tap "☆ FAVOURITE" on any item to save it to the Favourites page.
+      - Use mouse wheel, touchpad or the arrow keys to scroll through lists.
+      - Scrollbars are smooth and rounded (ttkbootstrap "info-round" style).
+
+  5.6 FAVOURITES
+      - All items you marked with ☆ appear here for quick access.
+      - If empty, a friendly message explains how to add favourites.
+
+  5.7 PRACTICE EXAMS
+      - Browse the subject cover cards (Mathematics, English, Kiswahili,
+        Physics, Chemistry, Biology, Geography, History, Book Keeping,
+        Computer Science, Commerce, Business, Islamic Morals, Civics).
+      - Choose a subject -> choose a Form level (Form 1 - Form 4).
+      - Answer the multiple-choice quiz questions (A - D).
+      - Submit to get your MARKS instantly; the score is saved to My Results.
+      - There are no PDFs needed for quizzes — questions are added by the admin
+        in Admin Panel -> Quizzes.
+
+  5.8 MY RESULTS
+      - Shows your performance statistics:
+          * total quiz attempts, average score, best score
+          * history of every quiz attempt (subject, form, score, percentage, date)
+          * exam/notes progress and recently opened materials
+      - Results update automatically after every Practice Exam attempt.
+
+  5.9 SETTINGS
+      - 🌙 DARK MODE  /  ☀ LIGHT MODE : switches the theme instantly across the
+        whole app (sidebar, pages, cards, scrollbars, admin panel).
+      - Font size: "A− DECREASE", "A+ INCREASE", "RESET". Font sizes are saved
+        and apply to every page (students and admin panel).
+      - ABOUT / FEEDBACK contact buttons.
+      - VIEW TERMS & CONDITIONS -> RETURN TO SETTINGS.
+
+  5.10 NOTIFICATIONS PAGE (opened from the bell panel)
+      - Lists every notification (new material uploaded / new announcement)
+        as a card with a NEW / READ badge.
+      - Buttons on each card:
+             ✓ MARK AS READ       ✕ DELETE  (delete a message you have seen)
+      - Top buttons:
+             ✓ MARK ALL READ      🧹 CLEAR READ      🗑 CLEAR ALL
+      - The red badge on the bell updates automatically and clears when read.
+
+  5.11 LOGOUT
+      - Always visible at the bottom of the student sidebar as a red
+        "↪ LOGOUT" button.
+
+================================================================================
+6. PDF VIEWER (EXAMS / PAST PAPERS AND NOTES)
+================================================================================
+
+  The PDF viewer has a two-row toolbar at the top:
+
+  FIRST ROW
+      • "← BACK TO NOTES" (or "← BACK TO EXAMS / PAST PAPERS") — returns to
+        the list you opened the document from.
+      • File name of the open document.
+      • Share button on the right.
+
+  SECOND ROW — PAGE NAVIGATION (left side)
+      • "‹ PREV"  /  "NEXT ›" — go to the previous / next page.
+        A button turns grey (disabled) when there is no previous or next page.
+      • Page box (shows "Page") — type a page number and press Enter to jump
+        straight to that page.
+      • Page counter (e.g. "1 / 12") — shows the current page and total pages.
+
+  SECOND ROW — ZOOM / SIZE CONTROLS (right side)
+      •  −        decrease the PDF size by 20% (smallest 40%)
+      • 120%      current zoom percentage (updates live)
+      •  +        increase the PDF size by 20% (largest 300%)
+      • FIT WIDTH make the page exactly as wide as the viewer window
+      • RESET     back to the normal 100% size
+    When you zoom, the viewer keeps your reading position on the same page.
+
+  OTHER FEATURES
+      • Pages render smoothly; mouse wheel, touchpad and arrow keys scroll
+        the document (one mouse wheel notch ≈ 72 px, touchpads scroll pixel
+        by pixel).
+      • TEXT SELECTION: click and drag over the text to select it.
+      • Ctrl + C  (or right-click -> Copy) copies the selected text to the
+        clipboard.
+      • Ctrl + A selects all the text on the page.
+
+================================================================================
+7. VIDEO PLAYER
+================================================================================
+
+  Keyboard shortcuts (while a video is playing):
+
+     Key            Action
+     ------------   --------------------------------------
+     F              Toggle fullscreen
+     Esc            Leave fullscreen / toggle fullscreen
+     Space or K     Play / Pause
+     M              Mute / Unmute
+     Left or J      Seek back 5 seconds
+     Right or L     Seek forward 5 seconds
+     Up             Volume +5%
+     Down           Volume -5%
+     N              Next video in the playlist
+     P              Previous video
+     R              Replay from the beginning
+     S              Stop the video
+
+  • When a video ends (or is stopped), the app shows the APP LOGO on the player
+    screen like VLC does — unless REPEAT or SHUFFLE is enabled.
+  • Fullscreen hides the interface and shows only the video.
+
+================================================================================
+8. ADMIN PANEL
+================================================================================
+
+  Layout:
+     - Header banner "ADMIN CONTROL CENTER" with your name, role, profile
+       picture top-right and a red LOGOUT button.
+     - The sidebar shows ONLY "♙ Admin Panel" for admins — no student pages.
+     - Tabs: Overview | Materials | Upload | Students | Quizzes | Announcements
+             | Manage Admins | Password | Activity Logs | Branding
+
+  8.1 OVERVIEW (dashboard)
+      - 8 live animated statistic cards:
+          Total Students, Online Now, Blocked Students, Materials,
+          Quiz Questions, Quiz Attempts, Announcements, Active Admins
+        Numbers count up smoothly, the icon circles pulse, and each card
+        lifts on hover. CLICK a card to jump to its section (for example
+        MATERIALS opens the Materials tab, QUIZZES opens Quizzes).
+      - "● STUDENTS ONLINE NOW" — who is inside the app right now (updates
+        automatically).
+      - "🆕 RECENTLY ADDED STUDENTS • START DATES" — newest students with the
+        date they started.
+      - "✦ RECENT ADMIN ACTIVITY" — latest admin actions.
+      - Quick buttons: REFRESH OVERVIEW, OPEN STUDENTS, OPEN QUIZZES, BRANDING.
+
+  8.2 MATERIALS
+      - Lists all uploaded materials (exams, notes, videos) with search.
+      - Select one or many items. Ctrl + A (or SELECT ALL) selects every item
+        for easy delete.
+      - DELETE SELECTED removes the material and also cleans up its
+        notifications.
+
+  8.3 UPLOAD
+      - Upload a new EXAM, NOTE or VIDEO:
+        choose type, subject, class/form, title, description and the file.
+      - After uploading, students automatically receive a notification:
+        a Windows pop-up (toast) AND an in-app red badge.
+      - Announcements also send notifications to students.
+
+  8.4 STUDENTS (card gallery)
+      - ADD NEW STUDENT form: Student ID, Full name, Class (e.g. Form 1).
+        Students log in with the ID you enter.
+      - REGISTERED STUDENTS gallery: each student is a premium card showing:
+          * profile picture (or initials)
+          * full name, ID, class
+          * ACTIVE / BLOCKED badge
+          * ● ONLINE / ○ OFFLINE status
+          * Starting date, last login date/time, last seen
+      - Search bar filters by ID, name or class as you type.
+      - Selection: tap a card (or its ☐ box) to select; Ctrl + A or
+        SELECT ALL selects all visible cards.
+      - Buttons: BLOCK SELECTED, UNBLOCK SELECTED, SET PASSWORD, REFRESH.
+      - Every card also has a quick BLOCK / UNBLOCK button.
+      - SET PASSWORD: select a student, type a password (minimum 8 characters)
+        in the "New student password" box, then press SET PASSWORD.
+
+  8.5 QUIZZES (Practice Exams questions)
+      - ADD NEW QUIZ QUESTION form:
+          Subject (dropdown), Form level (Form 1 - Form 4),
+          Question text, Option A, Option B, Option C, Option D,
+          Correct answer (A/B/C/D), Explanation (optional).
+        Press "＋ ADD QUESTION". Add as many questions as you like.
+      - QUESTION BANK: list of all questions. Filter by Subject and Form, search,
+        SELECT ALL, DELETE SELECTED, REFRESH.
+      - "📊 QUIZ RESULTS" opens a window with the latest student quiz attempts
+        (date, student, subject, form, score and percentage).
+
+  8.6 ANNOUNCEMENTS
+      - Add, edit and remove announcements. Students see them in the
+        notification centre (and get a toast pop-up + red badge).
+
+  8.7 MANAGE ADMINS
+      - ANY active admin can CREATE a new admin account (username, password,
+        nickname). New admins log in through the same login box and pass the
+        verification code.
+      - Only the SUPER ADMIN (role = super_admin, e.g. codex_cassano) can
+        PROMOTE / DEMOTE / REMOVE admins. The last super admin is protected.
+
+  8.8 PASSWORD
+      - Change your own admin password.
+
+  8.9 ACTIVITY LOGS
+      - View every admin action (add/delete material, block student, etc.) and
+        delete old logs.
+
+  8.10 BRANDING (logo and admin profile picture)
+      - APPLICATION LOGO:
+          🖼 CHANGE APP LOGO  — pick any square PNG/JPG (>= 256 x 256).
+          ↺ RESET TO DEFAULT — back to the original logo.
+        The new logo is applied immediately everywhere: taskbar/window icon,
+        desktop icon (app_icon.ico is rebuilt), splash screen, login screen,
+        sidebar and video end screen.
+      - MY ADMIN PROFILE PICTURE:
+          📷 CHANGE PROFILE PICTURE   🗑 REMOVE PICTURE
+        Your picture appears in the admin header (top-right) and on the user
+        menu of the main app.
+
+================================================================================
+9. LOGO BEHAVIOUR (THE SAME LOGO EVERYWHERE)
+================================================================================
+
+  The logo file is:  practice_covers\app_logo.png
+  The taskbar/desktop icon is:  practice_covers\app_icon.ico
+  (If you change the logo from Admin Panel -> Branding, both are updated.)
+
+  Where the logo appears:
+      • Windows taskbar / window icon
+      • Desktop shortcut icon (app_icon.ico)
+      • Splash screen at app start (with motion animation)
+      • Login screen
+      • Admin verification screen
+      • Sidebar brand area
+      • Notification panel
+      • Video player end/stop screen (VLC-style logo display)
+
+================================================================================
+10. THEMES, FONT SIZE AND SCROLLBARS
+================================================================================
+
+  • Dark and Light themes are fully rebuilt — switching in Settings restyles
+    the sidebar, every page, the admin panel and the ttk widgets instantly.
+  • Font size (9 to 20) changes text on every page including the admin panel.
+  • All scrollbars are smooth and rounded and respond to:
+        - mouse wheel (one notch scrolls ≈ 72 px)
+        - touchpad scrolling (moves smoothly pixel by pixel, small
+          movements add up instead of jumping a whole line)
+        - keyboard arrow keys (Up / Down / Left / Right, PgUp, PgDn, Home, End)
+  • This works on every list and page: Dashboard, Exams / Past Papers, Notes,
+    Videos, Favourites, My Results, Settings, Notifications, the PDF viewer
+    and every tab of the Admin Panel (including its lists).
+
+================================================================================
+11. KEYBOARD SHORTCUTS SUMMARY
+================================================================================
+
+  PDF viewer   : Ctrl+C copy selected text, Ctrl+A select all text
+  Video player : F fullscreen, Esc exit fullscreen, Space/K play-pause,
+                 M mute, Left/J back 5s, Right/L forward 5s, Up/Down volume,
+                 N next, P previous, R replay, S stop
+  Lists        : Ctrl+A select all (students gallery, materials, quizzes)
+  Scrollbars   : mouse wheel, touchpad, arrow keys
+
+================================================================================
+12. FILES AND DATA (FOR ADVANCED USERS)
+================================================================================
+
+  Folder:  NECTA_BOX_PRO_V4
+     main.py              main app (screens, PDF viewer, video player, login)
+     admin_page.py        admin control centre (all admin tabs)
+     database.py          SQLite database layer (students, admins, content,
+                          announcements, notifications, quizzes, logs, settings)
+     branding.py          logo, avatars, icons
+     settings.json        theme and font size settings
+     practice_covers\     logo (app_logo.png), icon (app_icon.ico), subject
+                          cover images
+     admin.py, main_backup.py, tempCodeRunnerFile.py   (old/legacy files,
+                          not used by the app)
+
+  Database file (created automatically):
+     %LOCALAPPDATA%\NECTA_BOX_DATA\necta_box.db
+  Profile pictures:
+     %LOCALAPPDATA%\NECTA_BOX_DATA\profile_pictures\
+
+  WARNING: Deleting necta_box.db removes ALL data (students, admins,
+  materials, quizzes, results). Make a backup copy first if needed.
+
+================================================================================
+13. TROUBLESHOOTING
+================================================================================
+
+  • Videos do not play: install VLC media player (64-bit) and make sure
+    python-vlc is installed (pip install python-vlc).
+  • Windows toast pop-ups do not show: install plyer (pip install plyer).
+  • App does not start: run
+        pip install ttkbootstrap pymupdf pillow python-vlc plyer
+  • Forgot the admin password: log in with another admin account (super admin
+    can manage admins), or restore a backup of necta_box.db.
+  • Locked out of admin login: wait 2 minutes after 3 wrong password attempts.
+  • Verification code is rejected: the code is case-sensitive ->
+    cassano_cracker (3 wrong attempts return to the login screen).
+  • Changed the logo but an old window still shows the old icon: the app
+    refreshes icons immediately; if a shortcut still shows the old icon,
+    restart the app.
+
+================================================================================
+              NECTA BOX PRO V4.0  —  Learn. Practise. Pass.
+        Contact: @codex_cassano   |   @black_agent.156
+================================================================================
+
+
+================================================================================
+14. WHAT'S NEW (V4.1 UPDATE)
+================================================================================
+
+  • Sidebar: hover over the left rail (or click the » button on its edge) to
+    expand it smoothly. Click « to pin it open; click again to release. The
+    page no longer freezes while the sidebar opens or closes.
+  • Practice Exams: when an admin adds a new quiz question, students get an
+    in-app toast and a notification in the bell panel automatically.
+  • My Profile / My Results: stat cards animate (count-up, moving shine, hover
+    highlight). Percentages are capped at 100% and "X of Y materials" never
+    exceeds Y.
+  • Admin Overview: "ADMINS ONLINE" counts only admins with the app open;
+    logout or closing the app marks you offline immediately.
+  • Search bars: new smooth (anti-aliased) magnifier icon everywhere.
+  • App logo / taskbar icon: bright plate with cyan rim, no white box.
+  • Video player: VLC console spam removed (quiet mode + silent log hook).
+  • Page headers: colored accent bar, tagline and a purple-to-cyan gradient
+    strip under every panel header (Dashboard, Exams, Notes, Videos, etc.).
+  • Sidebar navigation: active and hover items now show a rounded pill with
+    a glowing accent indicator.
+
+
+================================================================================
+15. WHAT'S NEW (V4.2 UPDATE)
+================================================================================
+
+  • Admin verification lockdown: 3 wrong verification codes lock admin
+    verification for 5 minutes. A countdown message is shown on return.
+  • Sidebar: a background watchdog now collapses the sidebar when the mouse
+    pointer is no longer over it, even if a Leave event was missed. Pinned
+    sidebars (<< button) stay open.
+  • Practice Exams: covers and banner are cached and pre-loaded in the
+    background, so opening the page no longer freezes (first visit was ~6s,
+    now ~0.5-0.8s). Subject cards glow cyan on hover (glass effect).
+  • Book Keeping now shows a real cover image instead of the "BK" letters.
+  • Admin Overview cards have a glass effect (soft shadow, glare, gloss).
+  • Taskbar/window icon is re-applied after the window is mapped so the
+    icon does not disappear from the taskbar.
+  • Book Keeping cover image redesigned to match the other subject covers
+    (yellow title banner, ribbon tagline, students in uniform, chalkboard
+    formulas, right-side checklist, Form 1-4 book stack, 1254x1254).
+
+
+================================================================================
+16. HOW TO PACKAGE THE APP AS .EXE (WINDOWS)
+================================================================================
+
+  The app is written in Python + Tkinter, so the standard tool is PyInstaller.
+
+  ONE-CLICK OPTION
+    Double-click:  build_exe.bat
+    It installs PyInstaller if missing, builds the app and shows the output
+    folder:  dist\NECTA_BOX_PRO_V4\NECTA_BOX_PRO_V4.exe
+
+  MANUAL OPTION (Command Prompt inside the project folder)
+    python -m pip install --upgrade pyinstaller
+    python -m PyInstaller --noconfirm --clean --onedir --windowed ^
+        --name "NECTA_BOX_PRO_V4" ^
+        --icon "practice_covers\app_icon.ico" ^
+        --add-data "practice_covers;practice_covers" ^
+        --add-data "settings.json;." ^
+        --collect-all ttkbootstrap ^
+        --collect-all plyer ^
+        --hidden-import vlc ^
+        main.py
+
+  IMPORTANT NOTES
+    • Use --onedir (a folder), not --onefile. Onefile starts slower because
+      it unpacks every time, and the large cover images make it heavy.
+    • Copy the WHOLE folder dist\NECTA_BOX_PRO_V4 to the target PC; run
+      NECTA_BOX_PRO_V4.exe inside it.
+    • VLC (64-bit) must be installed on the PC that plays the videos
+      (python-vlc uses the VLC installed on the system).
+    • The database is stored in  %LOCALAPPDATA%\NECTA_BOX_DATA\necta_box.db
+      (same as when running "python main.py"), so student data and admin
+      accounts stay in the same place.
+    • If PyInstaller complains about a missing module, add
+      --hidden-import <module_name> and build again.
+
+
+================================================================================
+17. HOW TO PACKAGE THE APP AS .APK (ANDROID)
+================================================================================
+
+  HONEST ANSWER: A Python Tkinter desktop program CANNOT be converted directly
+  into an Android .apk. APK files are for Android apps, and Tkinter only runs
+  on desktop Windows/Mac/Linux. Tools like PyInstaller or websites that claim
+  "Python to APK" do not support Tkinter.
+
+  REAL OPTIONS
+    1. Kivy + Buildozer (recommended for a real offline APK)
+       - The screens are rewritten with Kivy (a touch UI framework that
+         packages for Android).
+       - Buildozer runs on Linux only, so it is used from WSL/Ubuntu or a
+         Linux PC/cloud build; it produces a real .apk/.aab.
+       - Video playback on Android uses Android's player instead of VLC.
+
+    2. BeeWare (Briefcase + Toga)
+       - Python-native alternative that builds .apk with Gradle.
+       - Also requires rewriting the Tkinter windows with Toga widgets.
+
+    3. Termux + VNC/X11 on the phone (no real APK)
+       - Install Termux, a Linux environment and a VNC viewer, then run the
+         Python code inside it.
+       - Works only for tech users, slow, and not suitable to share.
+
+  WHAT CANNOT WORK
+    • PyInstaller: Windows .exe only, no Android output.
+    • Renaming the .py/.exe to .apk: not a real Android app, will not install.
+    • Online "py to apk" converters: do not support Tkinter/ttkbootstrap/vlc.
+
+  If an Android version is needed, the realistic path is a Kivy port of the
+  screens with the same SQLite database, built into an APK using Buildozer
+  on WSL/Linux.
+
+
+================================================================================
+18. CLOUD SYNC (OFFLINE-FIRST SHARED MATERIALS)
+================================================================================
+
+  Materials and published announcements can now be shared between devices in
+  different places (cities, schools, regions) while the app keeps working
+  offline.
+
+  HOW IT WORKS
+    • Admin uploads materials (PDF / video / exam / note) and publishes
+      announcements on their computer as usual.
+    • Admin opens Admin Panel -> Cloud Sync, enters GitHub owner, repository
+      and a fine-grained GitHub token (Contents: Read and write), saves it
+      and presses PUBLISH CONTENT.
+    • The app uploads the files to the GitHub repository's release assets
+      and updates manifest.json in the repository.
+    • Every installed app checks manifest.json in the background shortly
+      after opening (and every 10 minutes while open). When new materials or
+      announcements exist and internet is available, it downloads them into
+      %LOCALAPPDATA%\NECTA_BOX_DATA\cloud_materials and stores them in the
+      local database. Notifications ("New Learning Material", announcement
+      toasts) are created automatically for students.
+    • After that, everything (PDF, video, notes, exams, announcements) opens
+      from the local cache with no internet needed.
+    • If the admin removes a material or announcement and publishes again,
+      the synced copy is removed from other devices on their next sync.
+
+  CONFIGURATION FILES
+    • cloud_config.json (next to main.py, bundled in the .exe):
+      public settings: owner, repo, branch, release_tag, manifest_path,
+      api_base. Default owner: codex-cassano, repo: NECTA-BOX-CONTENT.
+    • GitHub token: saved only on the admin computer (SQLite settings table
+      in %LOCALAPPDATA%\NECTA_BOX_DATA\necta_box.db). It is not written to
+      cloud_config.json and is not shipped to users.
+
+  FIRST-TIME SETUP ON GITHUB
+    1. Create a GitHub account and a Public repository (for example
+       NECTA-BOX-CONTENT) with a README file (the manifest needs a branch).
+    2. Create a fine-grained token limited to that repository with
+       "Contents: Read and write" permission.
+    3. Open Admin Panel -> Cloud Sync, type owner/repo/branch, paste token,
+       press SAVE SETTINGS, then press PUBLISH CONTENT.
+    4. Share the new build_exe output; users only need internet once to
+       receive new content, and can use the app fully offline afterwards.
+
+  NOTE: Student accounts, progress and quiz results stay on each device's own
+  database. Cloud Sync shares learning materials and announcements only.

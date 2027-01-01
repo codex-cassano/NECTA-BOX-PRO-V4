@@ -1,0 +1,8 @@
+{
+  "owner": "codex-cassano",
+  "repo": "NECTA-BOX-CONTENT",
+  "branch": "main",
+  "release_tag": "content-latest",
+  "manifest_path": "manifest.json",
+  "api_base": "https://api.github.com"
+}
